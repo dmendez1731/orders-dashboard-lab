@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Material Design 3 theme
+  Key colors (seeds):
+    Neutral  #CFE0C3
+    Primary  #40798C
+    Secondary #70A9A1
+    Tertiary #9EC1A3
+    Error    #EE6055
+  Specs: https://m3.material.io/styles/color/roles
+         https://material-web.dev/theming/color/
+         https://material-web.dev/theming/shape/
+         https://material-web.dev/theming/typography/
+*/
+
+@theme inline {
+  --font-sans: var(--md-ref-typeface-plain);
+  --font-heading: var(--md-ref-typeface-brand);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-chart-1: var(--primary);
+  --color-chart-2: var(--secondary-seed);
+  --color-chart-3: var(--tertiary);
+  --color-chart-4: var(--md-sys-color-primary-container);
+  --color-chart-5: var(--md-sys-color-tertiary-container);
+
+  --radius-sm: var(--md-sys-shape-corner-extra-small);
+  --radius-md: var(--md-sys-shape-corner-small);
+  --radius-lg: var(--md-sys-shape-corner-medium);
+  --radius-xl: var(--md-sys-shape-corner-large);
+  --radius-2xl: var(--md-sys-shape-corner-extra-large);
+  --radius-full: var(--md-sys-shape-corner-full);
+}
+
+:root {
+  /* Typeface — Material default */
+  --md-ref-typeface-brand: "Roboto", system-ui, sans-serif;
+  --md-ref-typeface-plain: "Roboto", system-ui, sans-serif;
+
+  /* Shape — M3 corner scale */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Elevation — M3 light */
+  --md-sys-elevation-1:
+    0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-2:
+    0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+
+  /* Key color seeds */
+  --seed-neutral: #cfe0c3;
+  --seed-primary: #40798c;
+  --seed-secondary: #70a9a1;
+  --seed-tertiary: #9ec1a3;
+  --seed-error: #ee6055;
+  --secondary-seed: #70a9a1;
+
+  /* MD3 color roles (light) */
+  --md-sys-color-primary: #40798c;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #bde6f4;
+  --md-sys-color-on-primary-container: #001624;
+
+  --md-sys-color-secondary: #70a9a1;
+  --md-sys-color-on-secondary: #1a1c19;
+  --md-sys-color-secondary-container: #c0e8e1;
+  --md-sys-color-on-secondary-container: #001915;
+
+  --md-sys-color-tertiary: #9ec1a3;
+  --md-sys-color-on-tertiary: #1a1c19;
+  --md-sys-color-tertiary-container: #cee5d1;
+  --md-sys-color-on-tertiary-container: #001705;
+
+  --md-sys-color-error: #ee6055;
+  --md-sys-color-on-error: #1a1c19;
+  --md-sys-color-error-container: #ffc6bb;
+  --md-sys-color-on-error-container: #450000;
+
+  --md-sys-color-background: #f0f8ea;
+  --md-sys-color-on-background: #080d06;
+  --md-sys-color-surface: #f0f8ea;
+  --md-sys-color-on-surface: #080d06;
+  --md-sys-color-surface-variant: #cfe0c3;
+  --md-sys-color-on-surface-variant: #293024;
+  --md-sys-color-surface-dim: #cdd9c5;
+  --md-sys-color-surface-bright: #f4fbef;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #e9f2e2;
+  --md-sys-color-surface-container: #e1ecda;
+  --md-sys-color-surface-container-high: #dae6d3;
+  --md-sys-color-surface-container-highest: #d3dfcb;
+  --md-sys-color-outline: #5a6055;
+  --md-sys-color-outline-variant: #b8c1b2;
+  --md-sys-color-inverse-surface: #181c15;
+  --md-sys-color-inverse-on-surface: #e7eee2;
+  --md-sys-color-inverse-primary: #96c7d8;
+
+  /* Bridge MD3 → component tokens (shadcn class names) */
+  --background: var(--md-sys-color-surface);
+  --foreground: var(--md-sys-color-on-surface);
+  --card: var(--md-sys-color-surface-container-low);
+  --card-foreground: var(--md-sys-color-on-surface);
+  --popover: var(--md-sys-color-surface-container-lowest);
+  --popover-foreground: var(--md-sys-color-on-surface);
+  --primary: var(--md-sys-color-primary);
+  --primary-foreground: var(--md-sys-color-on-primary);
+  --secondary: var(--md-sys-color-secondary-container);
+  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --tertiary: var(--md-sys-color-tertiary);
+  --tertiary-foreground: var(--md-sys-color-on-tertiary);
+  --muted: var(--md-sys-color-surface-container-high);
+  --muted-foreground: var(--md-sys-color-on-surface-variant);
+  --accent: var(--md-sys-color-tertiary-container);
+  --accent-foreground: var(--md-sys-color-on-tertiary-container);
+  --destructive: var(--md-sys-color-error);
+  --destructive-foreground: var(--md-sys-color-on-error);
+  --border: var(--md-sys-color-outline-variant);
+  --input: var(--md-sys-color-outline);
+  --ring: var(--md-sys-color-primary);
+  --radius: var(--md-sys-shape-corner-medium);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.015625rem;
+  }
+
+  h1 {
+    font-family: var(--md-ref-typeface-brand);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  h2 {
+    font-family: var(--md-ref-typeface-brand);
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+    font-weight: 400;
+  }
+}

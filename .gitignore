@@ -1,0 +1,33 @@
+# AI
+.claude/*
+
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime data (flat-file order store — regenerated on upload)
+data/orders_cache.parquet
+
+# Build
+dist/
+dist-ssr/
+
+# Env
+.env
+.env.local
+*.local
+
+# Logs / editor
+logs/
+*.log
+.DS_Store
+~$*
+.idea/
+.vscode/*
+!.vscode/extensions.json
